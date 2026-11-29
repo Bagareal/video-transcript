@@ -48,6 +48,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
@@ -76,8 +77,12 @@ private fun fieldColors() = OutlinedTextFieldDefaults.colors(
 @Composable
 fun HomeScreen(vm: AppViewModel) {
     val clipboard = LocalClipboardManager.current
+    val context = LocalContext.current
     var showPicker by remember { mutableStateOf(false) }
+    var showAiPicker by remember { mutableStateOf(false) }
     var copied by remember { mutableStateOf(false) }
+    val aiTargets = remember { AiTargets.available(context) }
+    val aiTarget = aiTargets.firstOrNull { it.id == vm.aiId } ?: aiTargets.first()
 
     LaunchedEffect(copied) {
         if (copied) {
@@ -209,6 +214,32 @@ fun HomeScreen(vm: AppViewModel) {
                     overflow = TextOverflow.Ellipsis,
                 )
             }
+            Spacer(Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(
+                    onClick = { vm.textToCopy()?.let { AiTargets.open(context, aiTarget, it) } },
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(54.dp),
+                    shape = ControlShape,
+                    border = BorderStroke(1.dp, Palette.Border),
+                ) {
+                    Text(
+                        if (aiTarget.packageName == null) aiTarget.name else "Open in ${aiTarget.name}",
+                        color = Palette.TextPrimary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                OutlinedButton(
+                    onClick = { showAiPicker = true },
+                    modifier = Modifier.height(54.dp),
+                    shape = ControlShape,
+                    border = BorderStroke(1.dp, Palette.Border),
+                ) {
+                    Text("Change", color = Palette.Accent)
+                }
+            }
         }
 
         Spacer(Modifier.height(16.dp))
@@ -216,6 +247,45 @@ fun HomeScreen(vm: AppViewModel) {
 
     if (showPicker) {
         PrefixPickerSheet(vm) { showPicker = false }
+    }
+    if (showAiPicker) {
+        AiPickerSheet(aiTargets, aiTarget.id, onSelect = { vm.selectAi(it) }) { showAiPicker = false }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AiPickerSheet(
+    targets: List<AiTarget>,
+    selectedId: String,
+    onSelect: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        containerColor = Palette.Surface,
+        contentColor = Palette.TextPrimary,
+    ) {
+        Column(
+            Modifier
+                .padding(horizontal = 20.dp)
+                .padding(bottom = 24.dp)
+                .verticalScroll(rememberScrollState())
+        ) {
+            Text("Open in", style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.height(12.dp))
+            targets.forEach { t ->
+                PickerRow(
+                    title = t.name,
+                    subtitle = if (t.packageName == null) "Pick any installed app" else "",
+                    selected = t.id == selectedId,
+                    isDefault = false,
+                ) {
+                    onSelect(t.id)
+                    onDismiss()
+                }
+            }
+        }
     }
 }
 

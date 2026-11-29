@@ -35,6 +35,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** The prefix used by the Copy button. Null means "no prefix". */
     var selectedId by mutableStateOf(store.defaultId())
 
+    /** The app chosen for "Open in AI"; remembered between launches. */
+    var aiId by mutableStateOf(store.aiId())
+        private set
+
+    fun selectAi(id: String) {
+        aiId = id
+        store.setAiId(id)
+    }
+
     var link by mutableStateOf("")
     var state by mutableStateOf<UiState>(UiState.Idle)
         private set

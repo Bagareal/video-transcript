@@ -12,6 +12,7 @@ Status: Android first. Portable desktop builds (Windows, Linux, macOS) are plann
 - Copy button that puts the prefix and the transcript on the clipboard in one go.
 - Saved prefixes: create as many as you like, for example one instruction per tool or prompt you paste into.
 - One default prefix that is selected every time. A selector next to the Copy button lets you use another prefix for a single copy, or none.
+- "Open in" button: sends the prefix and the transcript to an installed AI app (Claude, ChatGPT, Gemini, Perplexity) or to any other app through the system share menu. The last app you pick is remembered. Very long transcripts cannot be handed over this way; use Copy for those.
 - Minimal dark interface.
 
 ## Install (Android)

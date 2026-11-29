@@ -44,8 +44,15 @@ class PrefixStore(context: Context) {
         }.apply()
     }
 
+    fun aiId(): String? = prefs.getString(KEY_AI, null)
+
+    fun setAiId(id: String) {
+        prefs.edit().putString(KEY_AI, id).apply()
+    }
+
     private companion object {
         const val KEY_LIST = "list"
         const val KEY_DEFAULT = "default_id"
+        const val KEY_AI = "ai_id"
     }
 }
