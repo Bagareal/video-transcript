@@ -16,12 +16,10 @@ Status: Android first. Portable desktop builds (Windows, Linux, macOS) are plann
 
 ## Install (Android)
 
-1. Open the [Releases](../../releases) page and download `video-transcript.apk` from the latest release.
+1. Open the [Releases](../../releases) page and download `video-transcript.apk` from the "Latest build" release. It is rebuilt automatically on every change.
 2. Open the file on your phone and allow installing from your browser or file manager when asked.
 
 Every build is signed with the same key, so a newer APK installs over the old one and keeps your prefixes.
-
-Every push to `main` also builds an APK, available as an artifact of the run in the Actions tab.
 
 ## How it works
 
