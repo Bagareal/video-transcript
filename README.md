@@ -4,7 +4,7 @@ Paste a video link, get the transcript, and copy it together with a text of your
 
 The app runs entirely on your device. There is no server and no account: it downloads the captions of the video directly from YouTube.
 
-Status: Android first. Portable desktop builds (Windows, Linux, macOS) are planned.
+Available for Android and as portable desktop apps for Windows, macOS and Linux.
 
 ## Features
 
@@ -22,6 +22,21 @@ Status: Android first. Portable desktop builds (Windows, Linux, macOS) are plann
 
 Every build is signed with the same key, so a newer APK installs over the old one and keeps your prefixes.
 
+## Install (desktop)
+
+Download the file for your system from the same [Releases](../../releases) page. Nothing is installed: the app runs straight from the file.
+
+| System | File | How to run |
+| --- | --- | --- |
+| Windows | `video-transcript-win-x64.exe` | Double-click. If SmartScreen warns, choose More info, then Run anyway. |
+| macOS (Apple Silicon) | `video-transcript-mac-arm64.zip` | Unzip, then right-click the app and choose Open the first time. |
+| macOS (Intel) | `video-transcript-mac-x64.zip` | Same as above. |
+| Linux | `video-transcript-linux-x86_64.AppImage` | `chmod +x video-transcript-linux-x86_64.AppImage`, then run it. Needs FUSE 2 (`libfuse2`) on recent Ubuntu. |
+
+The builds are not code-signed, hence the warnings on Windows and macOS. If macOS says the app is damaged, run `xattr -cr "Video Transcript.app"` in the folder where you unzipped it.
+
+The desktop app has the same transcript and prefix features. Instead of "Open in", it has "Copy and open": it copies the prefix and transcript, then opens the chosen AI website (Claude, ChatGPT, Gemini or Perplexity), where you paste into the chat. Settings are stored in the user profile of your system, not next to the file.
+
 ## How it works
 
 The app asks YouTube's player API for the list of caption tracks of the video, picks the original-language track (manual captions first, otherwise the auto-generated ones), downloads it, and joins the lines into readable text.
@@ -35,13 +50,23 @@ The app asks YouTube's player API for the list of caption tracks of the video, p
 
 ## Build from source
 
-Requirements: JDK 17 and the Android SDK (platform 35).
+Android. Requirements: JDK 17 and the Android SDK (platform 35).
 
 ```
 ./gradlew assembleRelease
 ```
 
 The APK is written to `app/build/outputs/apk/release/app-release.apk`.
+
+Desktop. Requirements: Node.js 20.
+
+```
+cd desktop
+npm ci
+npm run dist
+```
+
+The builds are written to `desktop/dist/`. `npm run dist` builds for the system you run it on; GitHub Actions builds all three.
 
 The release key in `app/app.keystore` (password `android`) is published on purpose, so that every build is signed identically. It is meant for sideloaded builds, not for publishing to an app store. If you fork the project for distribution, generate your own key.
 
@@ -55,4 +80,8 @@ app/src/main/java/app/videotranscript/
   Screens.kt             Compose screens
   Theme.kt               colors and typography
   MainActivity.kt        entry point and share handling
+desktop/
+  main.js, preload.js    Electron entry points
+  transcript.js          caption download and parsing
+  renderer/              interface (HTML, CSS, JavaScript)
 ```
