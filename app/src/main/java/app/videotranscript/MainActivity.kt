@@ -52,5 +52,10 @@ class MainActivity : ComponentActivity() {
             val shared = intent.getStringExtra(Intent.EXTRA_TEXT)
             if (!shared.isNullOrBlank()) vm.startFromShared(shared)
         }
+        // videotranscript://transcribe?url=<encoded video link>, for example from a button on a web page
+        if (intent?.action == Intent.ACTION_VIEW && intent.data?.scheme == "videotranscript") {
+            val link = intent.data?.getQueryParameter("url")
+            if (!link.isNullOrBlank()) vm.startFromShared(link)
+        }
     }
 }
