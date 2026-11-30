@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video Transcript</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="home" class="screen">
+    <header class="top">
+      <h1>Transcript</h1>
+      <button class="text-btn" id="to-manage" type="button">Prefixes</button>
+    </header>
+
+    <input id="link" class="field" type="text" placeholder="Paste a video link" autocomplete="off" spellcheck="false">
+    <div class="row">
+      <button class="btn ghost" id="paste" type="button">Paste</button>
+      <button class="btn primary grow" id="go" type="button" disabled>Get transcript</button>
+    </div>
+
+    <section class="stage" id="stage"></section>
+
+    <section class="actions" id="actions" hidden>
+      <button class="select" id="prefix-btn" type="button">
+        <span class="select-text">
+          <span class="select-label">Prefix</span>
+          <span class="select-value" id="prefix-value">None</span>
+        </span>
+        <span class="select-action">Change</span>
+      </button>
+      <button class="btn primary big" id="copy" type="button">Copy</button>
+      <div class="row">
+        <button class="btn ghost grow" id="open" type="button">Copy and open</button>
+        <button class="btn ghost accent-text" id="open-change" type="button">Change</button>
+      </div>
+    </section>
+  </main>
+
+  <main id="manage" class="screen" hidden>
+    <header class="top">
+      <button class="text-btn" id="back" type="button">Back</button>
+      <button class="text-btn" id="add" type="button">Add prefix</button>
+    </header>
+    <h1>Prefixes</h1>
+    <p class="muted small">Text that is placed before the transcript when you copy it. The default one is selected every time.</p>
+    <div id="prefix-list" class="list"></div>
+  </main>
+
+  <div id="overlay" class="overlay" hidden>
+    <div class="dialog" id="dialog" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
